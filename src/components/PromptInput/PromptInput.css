@@ -1,0 +1,152 @@
+.prompt-input-section {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 700px;
+    z-index: 10;
+}
+
+.prompt-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.input-row {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+}
+
+.prompt-textarea {
+    flex: 1;
+    min-height: 56px;
+    max-height: 200px;
+    padding: var(--space-sm) 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--text-primary);
+    background: transparent;
+    border: none;
+    resize: none;
+    overflow-y: auto;
+    transition: height var(--transition-fast);
+}
+
+.prompt-textarea:focus {
+    outline: none;
+}
+
+.prompt-textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.prompt-textarea:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.submit-btn {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.submit-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.submit-btn:not(:disabled):hover {
+    transform: scale(1.05);
+}
+
+.submit-btn.loading {
+    pointer-events: none;
+}
+
+.btn-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-md);
+}
+
+.char-counter {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.char-counter .warning {
+    color: var(--accent-pink);
+}
+
+.char-max {
+    opacity: 0.5;
+}
+
+.keyboard-hint {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.keyboard-hint kbd {
+    padding: 2px 6px;
+    background: var(--surface-glass-active);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+@media (max-width: 640px) {
+    .prompt-input-section {
+        padding: var(--space-md) 0;
+    }
+
+    .keyboard-hint {
+        display: none;
+    }
+
+    .submit-btn {
+        width: 44px;
+        height: 44px;
+    }
+}

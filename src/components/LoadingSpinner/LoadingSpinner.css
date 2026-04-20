@@ -1,0 +1,116 @@
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3xl) var(--space-xl);
+    gap: var(--space-xl);
+}
+
+.loading-spinner-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.loading-ring {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+}
+
+.ring-1 {
+    width: 100%;
+    height: 100%;
+    border-top-color: var(--accent-purple);
+    border-right-color: var(--accent-purple);
+    animation: spin 1.5s linear infinite;
+}
+
+.ring-2 {
+    width: 75%;
+    height: 75%;
+    border-bottom-color: var(--accent-cyan);
+    border-left-color: var(--accent-cyan);
+    animation: spin 1.2s linear infinite reverse;
+}
+
+.ring-3 {
+    width: 50%;
+    height: 50%;
+    border-top-color: var(--accent-blue);
+    border-right-color: var(--accent-blue);
+    animation: spin 0.9s linear infinite;
+}
+
+.loading-core {
+    width: 24px;
+    height: 24px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.6);
+}
+
+.loading-text {
+    text-align: center;
+}
+
+.loading-title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.loading-message {
+    font-size: var(--text-base);
+    color: var(--text-muted);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.loading-progress {
+    width: 100%;
+    max-width: 300px;
+}
+
+.progress-bar {
+    height: 4px;
+    background: var(--surface-glass);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 30%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    animation: progress 2s ease-in-out infinite;
+}
+
+@keyframes progress {
+    0% {
+        width: 0%;
+        margin-left: 0%;
+    }
+
+    50% {
+        width: 60%;
+        margin-left: 20%;
+    }
+
+    100% {
+        width: 0%;
+        margin-left: 100%;
+    }
+}
